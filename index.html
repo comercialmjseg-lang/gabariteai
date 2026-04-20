@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarita Aí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Preparação inteligente</span>
+        <h1>Treine questões de concurso com foco no que mais cai.</h1>
+        <p>
+          Um aplicativo leve para estudar por matéria, revisar erros e acompanhar seu desempenho sem complicação.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-stat">
+          <strong id="heroAccuracy">0%</strong>
+          <span>Aproveitamento total</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="heroAnswered">0</strong>
+          <span>Questões respondidas</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="sidebar card">
+        <div class="card-title">
+          <h2>Montar sessão</h2>
+          <p>Escolha o tipo de treino antes de começar.</p>
+        </div>
+
+        <label class="field">
+          <span>Matéria</span>
+          <select id="subjectFilter"></select>
+        </label>
+
+        <label class="field">
+          <span>Dificuldade</span>
+          <select id="difficultyFilter">
+            <option value="all">Todas</option>
+            <option value="easy">Fácil</option>
+            <option value="medium">Média</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="wrongOnlyToggle">
+          <span>Revisar apenas questões erradas</span>
+        </label>
+
+        <button id="newSessionButton" class="primary-button">Gerar nova sessão</button>
+
+        <section class="mini-stats">
+          <div>
+            <strong id="sessionCount">0</strong>
+            <span>questões na sessão</span>
+          </div>
+          <div>
+            <strong id="sessionProgress">0/0</strong>
+            <span>progresso</span>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="stats-grid">
+          <article class="card stat-card warm">
+            <span>Sequência atual</span>
+            <strong id="currentStreak">0</strong>
+            <p>acertos seguidos</p>
+          </article>
+          <article class="card stat-card">
+            <span>Matéria mais treinada</span>
+            <strong id="topSubject">-</strong>
+            <p>com base no histórico</p>
+          </article>
+          <article class="card stat-card cool">
+            <span>Questões para revisar</span>
+            <strong id="wrongCount">0</strong>
+            <p>erros acumulados</p>
+          </article>
+        </section>
+
+        <section class="question-card card">
+          <div class="question-header">
+            <div>
+              <span class="pill" id="questionSubject">Matéria</span>
+              <span class="pill outline" id="questionDifficulty">Dificuldade</span>
+            </div>
+            <strong id="questionOrder">Questão 0 de 0</strong>
+          </div>
+
+          <h2 id="questionText">Clique em "Gerar nova sessão" para começar.</h2>
+          <div id="questionOptions" class="options"></div>
+
+          <div class="question-actions">
+            <button id="checkAnswerButton" class="primary-button" disabled>Corrigir resposta</button>
+            <button id="nextQuestionButton" class="ghost-button" disabled>Próxima questão</button>
+          </div>
+
+          <div id="feedbackBox" class="feedback hidden"></div>
+        </section>
+
+        <section class="card performance-card">
+          <div class="card-title">
+            <h2>Desempenho por matéria</h2>
+            <p>Seu histórico fica salvo no navegador.</p>
+          </div>
+          <div id="subjectPerformance" class="subject-performance"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
